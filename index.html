@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CyberShield Assistant</title>
+<meta name="claude:search" content="A cybersecurity awareness and scam prediction web app. Users sign in, check messages and links for scams, test passwords, take a quiz and ask a safety assistant.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#14213d;--mut:#56627a;--line:#d5dde8;--acc:#0b6e99;--ok:#197a4b;--warn:#a86400;--bad:#b3261e;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1726;--card:#18233a;--ink:#e8eef7;--mut:#a5b3ca;--line:#2c3b59;--acc:#4cb8e0;--ok:#55c78e;--warn:#f0b04a;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1726;--card:#18233a;--ink:#e8eef7;--mut:#a5b3ca;--line:#2c3b59;--acc:#4cb8e0;--ok:#55c78e;--warn:#f0b04a;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+[hidden]{display:none!important}h1,h2,h3{line-height:1.25;margin:0 0 12px}
+input,textarea,select,button{font:inherit;color:inherit}input,textarea,select{width:100%;padding:10px;margin:4px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+button{padding:9px 16px;border:1px solid var(--acc);border-radius:6px;background:var(--acc);color:var(--card);cursor:pointer}
+button.alt{background:transparent;color:var(--acc)}:focus-visible{outline:3px solid var(--warn)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:16px;overflow-x:auto}
+#login{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:900px;margin:6vh auto;padding:16px;align-items:center}
+.hero{background:#0c2340;color:#fff;border-radius:14px;padding:36px}.hero h1{font-size:2.4rem}
+.stats .box{border-top:4px solid var(--acc)}.tip{border-left:4px solid var(--warn)}
+@media(max-width:700px){#login{grid-template-columns:1fr;margin:0 auto}.hero{padding:20px}}
+#app{display:flex;min-height:100vh}nav{width:220px;flex:none;padding:16px;border-right:1px solid var(--line)}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);margin:2px 0}nav button.on{background:var(--acc);color:var(--card)}
+main{flex:1;min-width:0;padding:24px;max-width:900px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.stats b{display:block;font-size:2rem}
+.bar{height:10px;background:var(--line);border-radius:5px;margin:8px 0}.bar i{display:block;height:100%;border-radius:5px}
+.mut{color:var(--mut)}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+label.opt{display:block;margin:4px 0}label.opt input{width:auto;margin-right:8px}
+@media(max-width:700px){#app{display:block}nav{width:auto;display:flex;overflow-x:auto;border:0;padding:8px}nav button{white-space:nowrap;width:auto}main{padding:12px}}
+</style></head><body>
+<section id="login"><div class="hero"><h1>CyberShield</h1><p>AI-Powered Cybersecurity Awareness and Scam Prediction Assistant</p><ul><li>Check messages, links and senders</li><li>Learn how scams work</li><li>Prepare a fraud complaint</li></ul></div><div><div class="box" id="vLogin"><h2>Log in</h2><label>Username<input id="u" type="text"></label><label>Password<input id="p" type="password"></label><button id="bLogin">Log in</button> <button id="toReg" class="alt">Create account</button></div><div class="box" id="vReg" hidden><h2>Create account</h2><label>Full name<input id="rn" type="text"></label><label>Email<input id="re" type="email"></label><label>Username (3 to 20 letters or numbers)<input id="ru" type="text"></label><label>Password (8+ characters, with a number)<input id="rp" type="password"></label><label>Confirm password<input id="rc" type="password"></label><button id="bReg">Create account</button> <button id="toLogin" class="alt">Back to log in</button></div><label class="opt"><input type="checkbox" id="show">Show passwords</label><p id="msg" role="alert"></p></div></section>
+<div id="app" hidden><nav id="nav"></nav><main id="main"></main></div>
+<script src="app.js"></script><script src="auth.js"></script><script src="modules.js"></script></body></html>
